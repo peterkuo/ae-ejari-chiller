@@ -50,3 +50,11 @@
 - 首版 `v001` 維持 `history/index.json` 為 `[]`，`tools/blocked-versions.json` 為 `[]`。
 - GoatCounter 僅統計 `https://peterkuo.github.io/ae-ejari-chiller/` 線上頂層頁面，離線、預覽與查詢參數皆隔離不計。
 - 轉正摘除 `Beta` 前須補全 `locales.js` 18 語 UI 並通過 `PERSONA-QA.md` 黑盒假人驗貨。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-28T02:11:19.562Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/ae-ejari-chiller（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/ae-ejari-chiller/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs ae-ejari-chiller --sync --queue` 投遞至 `webApps` 待合批收錄。
