@@ -1,41 +1,52 @@
 # ae-ejari-chiller 接手紀錄
 
-## 施工前查核與適用條件
+## 專案定位與發布狀態
 
-- 記錄查核日期、規範摘要、上次差異、適用要求及驗收證據。確認主要裝置、必要硬體、公開範圍、行動輸入、高頻手持、實物參考、Siri、多份安裝及啟動設定。
-- 逐項區分不適用、核准特例、暫緩、未驗收。記錄要求編號、原因、核准依據、限制、替代驗收與重新檢討時機。
+- **Slug / 資料夾**：`ae-ejari-chiller`（`C:\projects\webApp\ae-ejari-chiller`）
+- **顯示名稱**：Dubai Rent & Ejari Costs（杜拜租屋總成本與支票拆算）
+- **地區分類**：**(A) 類硬法規／硬格式地區限定 App**，`data-region="AE"`（United Arab Emirates）
+- **版本標記**：`v001 · Beta`（`version.js` 為 `v001`，頁首純文字 `v001 · Beta by TaiOne`）
+- **GitHub 狀態**：已完成乾淨本機提交（`main` 分支，無遠端倉）。**待 GH 發布員統一建倉、推送、啟用 Pages 與投遞 directory-queue**。
 
-## 預覽編號
+## 驗收與評審團 2.1 紀錄（2026-12-28）
 
-使用 node tools/prepare-preview.mjs 預先編號並重建離線檔，記錄正式版與本輪預覽號。反覆預覽、提交、重試及發布均沿用本輪號碼。
+- **硬防線全綠**：
+  - `node tools/prepare-preview.mjs`：`Preview v001`（`offline.html` 與來源一致）
+  - `node --test tools/verify.mjs`：**20 / 20 PASS**（含 `LAW_META`、`isLawReviewDue()` 2026-12-28 vs 2027-01-02、1/2/4/6/12 支票整數 `fils` 零尾差守恆、`Date.UTC()` 閏年/平年月底夾緊、CSV BOM 與公式跳脫、`[ar, en]` 回退、18 語 `directory-names.json`、離線白名單、SW 快取隔離）
+  - `node ../webapp-kit/tools/stability-lint.mjs . --strict`：**0 error(s), 0 warn(s)**
+  - `node ../webapp-kit/tools/stability-smoke.mjs ae-ejari-chiller`：**8 / 8 gates PASS**
+- **實機視窗與多語實測（無頭 Edge CDP，`Browser.setDownloadBehavior: 'deny'`）**：
+  - 桌機 `1280×800`：`shRatio = 1.01`，`<header>` `44px`，無水平溢位，左輸入右結果一屏收盡
+  - 手機 `390×844`：`Setup` 分頁 `shRatio = 1.27`、`Costs` 分頁 `shRatio = 1.25`、`Cheques` 分頁 `shRatio = 1.00`，`<header>` `50px`（`≤ 56px`），無水平溢位（`sw = 390`）
+  - 阿拉伯文 RTL（`?lang=ar`, `390×844`）：`dir="rtl"`、`shRatio = 1.24`、數字與日期採 `dir="ltr"`＋`tabular-nums` 不誤翻
+  - A4 列印（`@media print` 模擬 `794×1123`）：乾淨輸出單頁 A4 報表（含 `#heroCard` 4 欄 KPI、費用明細、支票表與免責聲明），`#fatalBanner` 與設定區完整隱藏
+- **獨立唯讀「評審團 2.1」最終評分**：
+  - 第 1 輪：88 / 100（發現 R161 `@media print` 下 `#fatalBanner` 未藏及 `@media (max-width: 959px)` 誤藏 `#heroCard` 2 項 P1，與 `.right-col` `max-height` 等 P2）
+  - 第 2 輪複驗：**94 / 100 · PASS（零 P0 / 零 P1 / 零 P2）**
 
-## 歷史版本
+## 公開清單 18 語系名稱與一句話自然簡介草稿（R040）
 
-- 「？」→「歷史版本」按需讀取 history/index.json。先列最近三個較舊版本，可展開全部。開啟另分頁並只傳語言，下載相同的固定 HTML。各版本儲存鍵分開，不替換目前頁面或安裝版本，不快取整套歷史檔。
-- 發布前確認前次遠端提交對應成功發布的版本。tools/publish.mjs 在確認預覽號後以 tools/history.mjs 擷取該提交的 offline.html、版號與原始授權。首版空清單，往後只補缺版。回補前逐版核對推送或部署紀錄、授權及儲存方式。重大風險版列入 tools/blocked-versions.json，移除索引項目和對應檔案並驗證。
+- `en`: **Dubai Rent & Ejari Costs (UAE)** — Estimate Dubai upfront move-in cash, 1–12 rent cheques, 5%/10% deposit, 5%+VAT agency fee, Ejari, DEWA, chiller, and 5% municipality housing fee offline.
+- `zh-TW`: **杜拜租屋總成本與支票拆算（阿聯酋）** — 試算杜拜租屋入住頭期現金、1–12 張支票拆分、5%/10% 押金、5%+VAT 仲介費、Ejari、DEWA、冷氣押金與 5% 市政房屋費。
+- `zh-CN`: **迪拜租房总成本与支票拆分（阿联酋）** — 估算迪拜租房入住首付现金、1–12 张支票拆分、5%/10% 押金、5%+VAT 中介费、Ejari、DEWA、冷气押金与 5% 市政住房费。
+- `ja`: **ドバイ賃貸・Ejari費用計算（UAE）** — ドバイの賃貸入居時初期費用、1〜12枚の小切手分割、保証金、仲介手数料+VAT、Ejari、DEWA、5%自治体住宅税をオフライン試算。
+- `ko`: **두바이 임대·Ejari 비용 계산기 (UAE)** — 두바이 임대 입주 초기 현금, 1~12장 수표 분할, 보증금, 중개수수료+VAT, Ejari, DEWA 및 5% 시 주택세를 오프라인으로 계산합니다.
+- `es`: **Alquiler y Ejari en Dubái (EAU)** — Calcula en local el efectivo inicial de mudanza en Dubái, cheques (1–12), fianza, comisión+IVA, Ejari, DEWA, refrigeración y tasa municipal del 5%.
+- `pt`: **Aluguel e Ejari em Dubai (EAU)** — Calcule offline os custos iniciais de mudança em Dubai, cheques (1–12), caução, comissão+IVA, Ejari, DEWA, chiller e taxa municipal de 5%.
+- `fr`: **Loyer et Ejari à Dubaï (EAU)** — Estimez hors ligne le budget d'emménagement à Dubaï : chèques (1–12), dépôt, frais d'agence+TVA, Ejari, DEWA, climatisation et taxe municipale de 5 %.
+- `de`: **Miete & Ejari Dubai (VAE)** — Berechnen Sie offline Dubais Einzugskosten, 1–12 Mietschecks, Kaution, Maklergebühr+MwSt., Ejari, DEWA, Chiller und 5 % Gemeindeabgabe.
+- `it`: **Affitto ed Ejari a Dubai (EAU)** — Calcola offline i costi iniziali d'ingresso a Dubai, assegni (1–12), deposito, agenzia+IVA, Ejari, DEWA, chiller e tassa comunale del 5%.
+- `ru`: **Аренда и Ejari в Дубае (ОАЭ)** — Офлайн-расчёт переезда в Дубай: чеки (1–12), депозит, комиссия агентства с НДС, Ejari, DEWA, чиллер и 5% муниципальный сбор.
+- `tr`: **Dubai Kira ve Ejari Hesaplayıcı (BAE)** — Dubai'de taşınma nakit ihtiyacını, 1–12 çek bölünmesini, depozito, emlakçı+KDV, Ejari, DEWA ve %5 belediye konut ücretini çevrimdışı hesaplayın.
+- `ar`: **تكاليف الإيجار وإيجاري في دبي (الإمارات)** — احسب تكلفة الانتقال في دبي وتقسيم الشيكات (1–12) والتأمين وعمولة الوسيط والضريبة وإيجاري وديوا والتبريد ورسوم السكن 5% دون اتصال.
+- `hi`: **दुबई किराया और इज़ारी लागत (UAE)** — दुबई में मूव-इन नकद खर्च, 1–12 किराया चेक, सिक्योरिटी डिपॉज़िट, ब्रोकरेज+VAT, इज़ारी, DEWA, चिलर और 5% नगर पालिका शुल्क ऑफ़लाइन गणना करें।
+- `bn`: **দুবাই ভাড়া ও ইজারি খরচ (UAE)** — দুবাইয়ে বাসা ভাড়ার প্রাথমিক নগদ খরচ, ১–১২ চেক বিভাজন, জামানত, এজেন্সি ফি+VAT, ইজারি, DEWA, চিলার ও ৫% পৌর ফি অফলাইনে হিসাব করুন।
+- `id`: **Biaya Sewa & Ejari Dubai (UEA)** — Hitung offline biaya masuk sewa Dubai, cicilan cek 1–12, deposit, komisi agen+PPN, Ejari, DEWA, chiller, dan biaya perumahan kota 5%.
+- `vi`: **Chi phí thuê nhà & Ejari Dubai (UAE)** — Tính ngoại tuyến tiền mặt dọn vào ở tại Dubai, chia 1–12 séc, tiền cọc, phí môi giới+VAT, Ejari, DEWA, chiller và phí nhà ở 5%.
+- `th`: **ค่าเช่าบ้านและ Ejari ดูไบ (UAE)** — คำนวณค่าใช้จ่ายแรกเข้าดูไบแบบออฟไลน์ แบ่งเช็ค 1–12 ใบ เงินประกัน ค่านายหน้า+VAT, Ejari, DEWA, ระบบทำความเย็น และค่าธรรมเนียมเทศบาล 5%
 
-## 正式站瀏覽統計
+## 歷史版本與瀏覽統計規則
 
-- 使用 taione 的 GoatCounter，限定正式站 /ae-ejari-chiller/ 及其 index.html。線上頂層頁面可見時只計一次，僅傳固定路徑、固定標題及隨機防快取值。不載入第三方統計腳本。此設定取代先前統計相關紀錄，搜尋驗證維持原狀。
-- 執行 node --test tools/verify.mjs 檢查私人參數隔離及離線、預覽、其他路徑不計數。發布時另核對正式請求，後台收件須獨立確認。
-
-## 共用測試清單
-
-依 webapp-kit 的 publishing.md 把 ae-ejari-chiller 登記到所有 App 共用的 webApps.html。測試及發布後刷新該列，確認 Local 和 GitHub Pages 連結及版本。此處記錄是否已同步，私人網路位址只留在本機。
-
-## GitHub 公開目錄與頂端驗收
-
-- 填妥並核對 tools/directory-names.json 的 18 語系當地名稱，繁簡中文均須含中文。記錄各語系顯示與搜尋驗收。發布後記錄自動登錄結果、正式連結、目錄版號與 README 來源連結。只登錄公開網站，清單本身不自列。
-- 記錄重要控制項相對安全區的額外間距、手機和平板直橫向瀏覽器與主畫面頂端清晰度。分開記錄模擬與實機結果。
-
-## 專案狀態
-
-- 依 design.md 記錄螢幕鍵盤遮擋與捲動的實機結果、模擬結果及待測項目。以電腦和實體鍵盤為主時，記錄另行確認的行動輸入範圍。
-
-- 擬真工具記錄參考來源、機型與使用場景，分開記錄實物行為、經確認的數位延伸、調整原因及待討論事項。
-
-- 初始狀態為本機計數器示範。接下來實作真正的產品、各語系、正式圖示、功能測試與公開說明。
-- 執行指令見 README.md。主畫面圖示由 tools/icons.mjs 首次產生，後續切勿覆蓋自訂圖示。offline.html 由建置工具產生，須與來源一起提交。
-- GitHub 擁有者、可見性、Pages 網址、英文 About、SEO、網站地圖、GoatCounter、Google 驗證均待該產品確認。不要沿用其他網站的帳號、憑證或驗證碼。
-- 記錄使用者決策、共用規則變更、已執行的自動測試、模擬、實機驗證與待辦。依已確認的裝置與功能範圍驗收 iOS、iPadOS、Android、桌面、主畫面啟動、單檔下載及斷網重開。
-- 分別記錄瀏覽器每次開啟自動查版、獨立安裝版問號手動更新、快取隔離、單檔不更新、離線、失敗回復和各語系說明的驗收結果。不可在使用中強制重載。
+- 首版 `v001` 維持 `history/index.json` 為 `[]`，`tools/blocked-versions.json` 為 `[]`。
+- GoatCounter 僅統計 `https://peterkuo.github.io/ae-ejari-chiller/` 線上頂層頁面，離線、預覽與查詢參數皆隔離不計。
+- 轉正摘除 `Beta` 前須補全 `locales.js` 18 語 UI 並通過 `PERSONA-QA.md` 黑盒假人驗貨。

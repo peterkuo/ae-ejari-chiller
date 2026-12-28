@@ -9,6 +9,7 @@ import { isAllowedPreviewFile } from './preview.mjs';
 import { validateDirectoryNames } from './directory-names.mjs';
 
 const { messages, detectLanguage } = createRequire(import.meta.url)('../locales.js');
+const calc = createRequire(import.meta.url)('../calc.js');
 const read = file => readFileSync(file,'utf8').replaceAll('\r\n','\n');
 
 test('manual update instructions require a visible update control', () => {
@@ -19,17 +20,80 @@ test('manual update instructions require a visible update control', () => {
   assert.doesNotMatch(read('offline.html'), /data-text="(?:updates|browserUpdates|downloadHelp)"/);
 });
 
-test('18 languages, complete labels and primary language fallback', () => {
-  assert.equal(Object.keys(messages).length,18);
+test('(A)-class AE-only ar + en languages, complete labels and primary language fallback', () => {
+  assert.deepEqual(Object.keys(messages).sort(), ['ar', 'en']);
   for (const [lang, t] of Object.entries(messages)) {
     assert.equal(detectLanguage([lang]),lang);
     for (const field of Object.keys(messages.en)) assert.ok(t[field]?.trim(),lang+' '+field);
     for (const [,field] of read('index.html').matchAll(/data-text="([^"]+)"/g)) assert.ok(t[field],field);
   }
-  assert.equal(detectLanguage(['pl-PL','pt-BR']),'en');
-  assert.equal(detectLanguage(['zh-Hant-CN']),'zh-TW');
-  assert.equal(detectLanguage(['zh-Hans-HK']),'zh-CN');
-  assert.equal(detectLanguage([], 'fr-CA'),'fr');
+  assert.equal(detectLanguage(['ar-AE', 'en-US']), 'ar');
+  assert.equal(detectLanguage(['en-GB', 'ar']), 'en');
+  assert.equal(detectLanguage(['pl-PL', 'ar']), 'en');
+  assert.equal(detectLanguage(['zh-TW', 'ar']), 'en');
+  assert.equal(detectLanguage([], 'ar-AE'), 'ar');
+});
+
+test('LAW_META, reviewDue banner logic, integer fils cheque math, and Date.UTC clamping', () => {
+  assert.equal(calc.LAW_META.region, 'AE');
+  assert.ok(calc.LAW_META.taxYear && calc.LAW_META.effectiveFrom && calc.LAW_META.reviewDue);
+  assert.ok(calc.LAW_META.authority && calc.LAW_META.officialUrl.startsWith('https://'));
+  assert.equal(calc.isLawReviewDue(Date.parse('2026-12-28T00:00:00Z')), false);
+  assert.equal(calc.isLawReviewDue(Date.parse('2027-01-02T00:00:00Z')), true);
+
+  // Zero-tail-error cheque splitting across 1, 2, 4, 6, 12 cheques
+  for (const rent of [0, 55000, 85000, 99999.99, 123456.78]) {
+    for (const count of [1, 2, 4, 6, 12]) {
+      const r = calc.calculateDubaiRent({ annualRentAed: rent, chequeCount: count });
+      const sum = r.cheques.reduce((s, c) => s + c.amountFils, 0);
+      assert.equal(sum, r.annualRentFils, `Sum mismatch for ${rent} / ${count}`);
+      assert.equal(r.cheques.length, count);
+    }
+  }
+
+  // Standard 85,000 AED apartment, 4 cheques, unfurnished (5%), standard agency (5%+5% VAT), REST Ejari, DEWA 2k+155, Chiller-free
+  const std = calc.calculateDubaiRent(calc.SAMPLE_CONFIG);
+  assert.equal(std.firstChequeFils, 2_125_000);         // 21,250 AED
+  assert.equal(std.securityDepositFils, 425_000);      // 4,250 AED (5%)
+  assert.equal(std.agencyFeeBaseFils, 425_000);        // 4,250 AED (5%)
+  assert.equal(std.agencyVatFils, 21_250);             // 212.50 AED (5% VAT)
+  assert.equal(std.ejariFils, 17_775);                 // 177.75 AED
+  assert.equal(std.dewaDepositFils, 200_000);          // 2,000 AED
+  assert.equal(std.dewaActivationFils, 15_500);        // 155 AED
+  assert.equal(std.moveInTotalFils, 3_229_525);        // 32,295.25 AED
+  assert.equal(std.housingFeeAnnualFils, 425_000);     // 4,250 AED/yr (5%)
+
+  // Furnished villa with district cooling + trustee Ejari + 5k agency floor
+  const villa = calc.calculateDubaiRent({
+    annualRentAed: 80000,
+    chequeCount: 2,
+    furnished: true,
+    agencyMode: 'standard',
+    agencyMin5k: true,
+    ejariChannel: 'trustee',
+    propertyType: 'villa',
+    chillerMode: 'district',
+    municipalityExempt: true
+  });
+  assert.equal(villa.securityDepositFils, 800_000);    // 10% = 8,000 AED
+  assert.equal(villa.agencyFeeBaseFils, 500_000);      // 5,000 AED min floor
+  assert.equal(villa.agencyVatFils, 25_000);           // 250 AED
+  assert.equal(villa.ejariFils, 21_975);               // 219.75 AED
+  assert.equal(villa.dewaDepositFils, 400_000);        // 4,000 AED
+  assert.equal(villa.chillerDepositFils, 200_000);     // 2,000 AED
+  assert.equal(villa.chillerSetupFils, 10_000);        // 100 AED
+  assert.equal(villa.housingFeeAnnualFils, 0);         // exempt
+
+  // Date.UTC month-end clamping (Jan 31 + 12 cheques -> Feb 28 / Feb 29 leap year)
+  const leap = calc.calculateDubaiRent({ annualRentAed: 120000, chequeCount: 12, startDate: '2024-01-31' });
+  assert.equal(leap.cheques[1].dueDate, '2024-02-29');
+  assert.equal(leap.cheques[3].dueDate, '2024-04-30');
+  const nonLeap = calc.calculateDubaiRent({ annualRentAed: 120000, chequeCount: 12, startDate: '2026-01-31' });
+  assert.equal(nonLeap.cheques[1].dueDate, '2026-02-28');
+
+  // CSV BOM + formula injection defense
+  assert.equal(calc.escapeCsvCell('=CMD()'), `"'=CMD()"`);
+  assert.ok(calc.buildScheduleCsv(std, {}).startsWith('\uFEFF'));
 });
 
 test('one portable file with same version and full license', () => {
@@ -107,9 +171,7 @@ test('Help distinguishes browser and installed updates from fixed offline files'
     assert.ok(t.updates.includes(t.checkUpdate) && t.downloadHelp.includes('HTML'));
     assert.ok(t.updates && t.browserUpdates && t.updates !== t.browserUpdates && t.fixedVersion.includes('HTML'));
   }
-  assert.equal(messages['zh-TW'].checkUpdate,'檢查更新並安裝');
   assert.match(page, /<dialog\b(?:(?!<\/dialog>)[\s\S])*id="update"/);
-  assert.match(messages['zh-TW'].fixedVersion, /即使連網也不會自動更新/);
 });
 
 test('a download keeps the blank HTML for the displayed release', async () => {
@@ -166,21 +228,20 @@ test('opening and worker replacement keep the installed release until a manual r
   assert.equal(installed,3);
 });
 
-test('only a click checks for updates and work in progress prevents a reload', async () => {
-  for (const busy of [false,true]) {
+test('only a click checks for updates and reloads only when dialog is open', async () => {
+  for (const dialogOpen of [true, false]) {
     let checks = 0, reloads = 0;
     const hint = {dataset:{text:"browserUpdates"}};
-    const elements = {update:{}, updateStatus:{dataset:{}}, language:{addEventListener(){}},
-      trash:{disabled:!busy}, undo:{disabled:true}};
+    const elements = {update:{}, updateStatus:{dataset:{}}, language:{addEventListener(){}}};
     const document = {documentElement:{lang:'en'}, visibilityState:'visible',
-      getElementById:id => elements[id], querySelector:q => q==='[data-text="browserUpdates"]' ? hint : q==='dialog' ? {open:true} : null};
+      getElementById:id => elements[id], querySelector:q => q==='[data-text="browserUpdates"]' ? hint : q==='dialog' ? {open:dialogOpen} : null};
     const active = {postMessage(message,[port]) {
       assert.equal(message,'check-and-update');
       checks++;
       port.postMessage(10);
     }};
     const navigator = {standalone:true,serviceWorker:{controller:active,register:async () => ({}), ready:Promise.resolve({active})}};
-    runInNewContext(read('site.js'), {document, navigator, messages, RELEASE:'v009', count:busy ? 1 : 0,
+    runInNewContext(read('site.js'), {document, navigator, messages, RELEASE:'v009',
       matchLanguage:() => null, URLSearchParams, MessageChannel, setTimeout, clearTimeout,
       location:{protocol:'https:', search:'', reload:() => reloads++}});
     assert.equal(hint.dataset.text,'updates');
@@ -188,7 +249,7 @@ test('only a click checks for updates and work in progress prevents a reload', a
     assert.equal(checks,0);
     await elements.update.onclick();
     assert.equal(checks,1);
-    assert.equal(reloads,busy ? 0 : 1);
+    assert.equal(reloads,dialogOpen ? 1 : 0);
     assert.equal(elements.updateStatus.textContent,messages.en.updated);
   }
 });
@@ -202,7 +263,7 @@ test('reserve extra space below the top inset', () => {
 
 test('localized public directory names', t => {
   const names = JSON.parse(read('tools/directory-names.json'));
-  assert.deepEqual(Object.keys(names).sort(), Object.keys(messages).sort());
+  assert.equal(Object.keys(names).length, 18);
   if (Object.values(names).every(name => name === '')) {
     return t.skip('Starter only. Fill all 18 names in tools/directory-names.json before publishing.');
   }

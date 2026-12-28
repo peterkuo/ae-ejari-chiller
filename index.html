@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-region="AE">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="ae-ejari-chiller — a simple offline counter for phones, tablets and desktops.">
+  <meta name="description" content="Dubai Rent &amp; Ejari Costs — calculate 1/2/4/6/12 rent cheques, 5%/10% security deposit, 5%+VAT agency fee, Ejari, DEWA deposit, chiller, and 5% Dubai Municipality housing fee offline.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ae-ejari-chiller">
-  <meta property="og:description" content="ae-ejari-chiller — a simple offline counter for phones, tablets and desktops.">
-  <title>ae-ejari-chiller</title>
+  <meta property="og:title" content="Dubai Rent &amp; Ejari Costs">
+  <meta property="og:description" content="Dubai total move-in cost calculator: rent cheques, security deposit, 5%+VAT agency fee, Ejari, DEWA deposit, chiller, and 5% municipality housing fee.">
+  <title>Dubai Rent &amp; Ejari Costs</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
@@ -24,29 +25,286 @@
   <!-- /web:head -->
 </head>
 <body>
+  <div id="fatalBanner" class="fatal-banner" role="alert" hidden>
+    <span id="fatalText">An error occurred. Local settings remain safe.</span>
+    <button id="fatalRecoverBtn" type="button">Reset &amp; Reload</button>
+  </div>
+
   <main>
-    <header>
-      <strong dir="ltr">ae-ejari-chiller</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <h1 id="appTitle" data-text="appTitle">Dubai Rent &amp; Ejari Costs</h1>
+          <span class="region-badge" data-text="regionBadge">AE · Dubai</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version">v001</small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <button id="help" type="button" aria-label="Help &amp; Settings" aria-haspopup="dialog">?</button>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
+
+    <div id="lawDueBanner" class="law-due-banner" role="status" hidden>
+      <svg class="inline-ico" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3 2.8 19.5h18.4L12 3Z"/>
+        <path d="M12 9.5v4.8"/>
+        <circle cx="12" cy="17" r=".7" fill="currentColor"/>
+      </svg>
+      <span data-text="lawDueWarning">Notice: Dubai DLD/DEWA/Municipality fee parameters were calibrated for 2025–2026. Verify latest official notices before signing.</span>
+    </div>
+
+    <div id="mobileHero" class="mobile-hero card" aria-live="polite">
+      <div class="mobile-hero-top">
+        <span class="label" data-text="mobileHeroLabel">Upfront Move-in Cash</span>
+        <strong id="mobileHeroVal" class="num" dir="ltr">AED 0</strong>
+      </div>
+      <div class="mobile-hero-sub tabular">
+        <span><span data-text="mobileFirstChq">1st Cheque</span>: <strong id="mobileFirstChqVal" dir="ltr">AED 0</strong></span>
+        <span><span data-text="mobileHousing">Housing Fee</span>: <strong id="mobileHousingVal" dir="ltr">AED 0</strong><span data-text="perMonthUnit">/mo</span></span>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button id="tabSetupBtn" type="button" role="tab" aria-selected="true" aria-controls="panelSetup" data-text="tabSetup">Lease Setup</button>
+      <button id="tabBreakdownBtn" type="button" role="tab" aria-selected="false" aria-controls="panelBreakdown" data-text="tabBreakdown">Costs</button>
+      <button id="tabChequesBtn" type="button" role="tab" aria-selected="false" aria-controls="panelCheques" data-text="tabCheques">Cheques</button>
+    </nav>
+
+    <div class="workspace">
+      <section id="panelSetup" class="panel is-active left-col" aria-labelledby="tabSetupBtn">
+        <div class="card setup-card">
+          <div class="card-head">
+            <h2 class="card-title" data-text="setupTitle">Tenancy Parameters</h2>
+            <div class="head-btns">
+              <button id="loadSampleBtn" type="button" class="btn-soft-sm" data-text="loadSample">Load Sample</button>
+              <button id="resetBtn" type="button" class="btn-ghost-sm" data-text="resetBtn">Reset</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="rentInput" class="label" data-text="rentLabel">Annual Rent (AED)</label>
+            <div class="rent-row">
+              <button id="rentDownBtn" type="button" class="step-btn" aria-label="-5,000 AED" dir="ltr">−5k</button>
+              <input id="rentInput" type="number" size="1" inputmode="decimal" min="0" max="50000000" step="1000" value="85000" dir="ltr">
+              <button id="rentUpBtn" type="button" class="step-btn" aria-label="+5,000 AED" dir="ltr">+5k</button>
+            </div>
+            <div class="preset-row" role="group" aria-label="Rent presets">
+              <button type="button" class="preset-btn" data-rent="55000" dir="ltr">55k</button>
+              <button type="button" class="preset-btn" data-rent="85000" dir="ltr">85k</button>
+              <button type="button" class="preset-btn" data-rent="120000" dir="ltr">120k</button>
+              <button type="button" class="preset-btn" data-rent="180000" dir="ltr">180k</button>
+              <button type="button" class="preset-btn" data-rent="260000" dir="ltr">260k</button>
+            </div>
+          </div>
+
+          <div class="grid-2-tight">
+            <div class="field">
+              <span class="label" data-text="chequesLabel">Cheque Split</span>
+              <div class="seg-group seg-5" role="group" aria-label="Cheque count">
+                <button type="button" class="seg-btn" data-cheques="1" aria-pressed="false" dir="ltr">1</button>
+                <button type="button" class="seg-btn" data-cheques="2" aria-pressed="false" dir="ltr">2</button>
+                <button type="button" class="seg-btn" data-cheques="4" aria-pressed="true" dir="ltr">4</button>
+                <button type="button" class="seg-btn" data-cheques="6" aria-pressed="false" dir="ltr">6</button>
+                <button type="button" class="seg-btn" data-cheques="12" aria-pressed="false" dir="ltr">12</button>
+              </div>
+            </div>
+            <label class="field">
+              <span class="label" data-text="startDateLabel">Lease Start Date</span>
+              <input id="startDateInput" type="date" size="1" value="2026-01-01" dir="ltr">
+            </label>
+          </div>
+
+          <div class="grid-2-tight">
+            <div class="field">
+              <span class="label" data-text="furnishedLabel">Security Deposit</span>
+              <div class="seg-group seg-2" role="group" aria-label="Security deposit rate">
+                <button type="button" class="seg-btn" data-furnished="0" aria-pressed="true" data-text="unfurnishedBtn">5% Unfurnished</button>
+                <button type="button" class="seg-btn" data-furnished="1" aria-pressed="false" data-text="furnishedBtn">10% Furnished</button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="label" data-text="agencyLabel">Agency Fee (+5% VAT)</span>
+              <div class="seg-group seg-2" role="group" aria-label="Agency fee">
+                <button type="button" class="seg-btn" data-agency="standard" aria-pressed="true" data-text="agencyStdBtn">5% + 5% VAT</button>
+                <button type="button" class="seg-btn" data-agency="direct" aria-pressed="false" data-text="agencyDirectBtn">0% Direct</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" data-text="ejariLabel">Ejari Registration</span>
+            <div class="seg-group seg-3" role="group" aria-label="Ejari channel">
+              <button type="button" class="seg-btn" data-ejari="rest" aria-pressed="true" data-text="ejariRestBtn">Dubai REST (177.75)</button>
+              <button type="button" class="seg-btn" data-ejari="trustee" aria-pressed="false" data-text="ejariTrusteeBtn">Trustee (219.75)</button>
+              <button type="button" class="seg-btn" data-ejari="none" aria-pressed="false" data-text="ejariNoneBtn">AED 0</button>
+            </div>
+          </div>
+
+          <div class="grid-2-tight">
+            <div class="field">
+              <span class="label" data-text="propertyLabel">DEWA Deposit</span>
+              <div class="seg-group seg-2" role="group" aria-label="Property type">
+                <button type="button" class="seg-btn" data-prop="apartment" aria-pressed="true" data-text="aptBtn">Apartment (2,000)</button>
+                <button type="button" class="seg-btn" data-prop="villa" aria-pressed="false" data-text="villaBtn">Villa (4,000)</button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="label" data-text="chillerLabel">Chiller / Cooling</span>
+              <div class="seg-group seg-2" role="group" aria-label="Chiller type">
+                <button type="button" class="seg-btn" data-chiller="free" aria-pressed="true" data-text="chillerFreeBtn">Chiller-Free (0)</button>
+                <button type="button" class="seg-btn" data-chiller="district" aria-pressed="false" data-text="chillerDistrictBtn">District (+2,100)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="adv-box">
+            <button id="advToggleBtn" type="button" class="adv-toggle" aria-expanded="false" aria-controls="advBody">
+              <span data-text="advToggle">Exceptions &amp; Minimums</span>
+              <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="advBody" class="adv-body" hidden>
+              <label class="check-line">
+                <input id="agencyMin5kChk" type="checkbox">
+                <span data-text="agencyMinLabel">Apply AED 5,000 minimum agency fee floor (for rent under AED 100k)</span>
+              </label>
+              <label class="check-line">
+                <input id="muniExemptChk" type="checkbox">
+                <span data-text="muniExemptLabel">Dubai Municipality Housing Fee exempt (UAE National owner-occupier)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="right-col">
+        <div class="print-only-head">
+          <h2 data-text="printTitle">Dubai Move-In Cost &amp; Cheque Schedule</h2>
+          <p data-text="printMeta">UAE (Dubai) · RERA / Ejari / DEWA / Dubai Municipality Reference</p>
+        </div>
+
+        <div id="heroCard" class="card hero-card" aria-live="polite">
+          <div class="hero-top">
+            <div>
+              <span class="label" data-text="heroLabel">Total Cash Needed at Move-In</span>
+              <p class="hero-sub" data-text="heroSub">Includes 1st rent cheque + deposits + Ejari + DEWA</p>
+            </div>
+            <output id="heroOutput" class="num" dir="ltr">AED 0</output>
+          </div>
+          <div class="kpi-grid tabular">
+            <div class="kpi-cell">
+              <span data-text="kpiDeposits">Refundable Deposits</span>
+              <strong id="kpiDepositsVal" dir="ltr">AED 0</strong>
+            </div>
+            <div class="kpi-cell">
+              <span data-text="kpiFees">Upfront Non-Refundable</span>
+              <strong id="kpiFeesVal" dir="ltr">AED 0</strong>
+            </div>
+            <div class="kpi-cell">
+              <span data-text="kpiHousingMo">Housing Fee / mo</span>
+              <strong id="kpiHousingMoVal" dir="ltr">AED 0</strong>
+            </div>
+            <div class="kpi-cell">
+              <span data-text="kpiEffMonthly">Effective Cost / mo</span>
+              <strong id="kpiEffMonthlyVal" dir="ltr">AED 0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-split">
+          <section id="panelBreakdown" class="panel" aria-labelledby="tabBreakdownBtn">
+            <div class="card ledger-card">
+              <h2 class="card-title" data-text="breakdownTitle">Upfront Move-In Breakdown</h2>
+              <dl class="cost-list tabular">
+                <div><dt data-text="rowCheque1">1st Rent Cheque</dt><dd id="valCheque1" dir="ltr">AED 0</dd></div>
+                <div><dt id="lblDeposit" data-text="rowDeposit">Security Deposit (refundable)</dt><dd id="valDeposit" dir="ltr">AED 0</dd></div>
+                <div><dt data-text="rowAgencyBase">Agency Commission</dt><dd id="valAgencyBase" dir="ltr">AED 0</dd></div>
+                <div><dt data-text="rowAgencyVat">UAE VAT on Agency (5%)</dt><dd id="valAgencyVat" dir="ltr">AED 0</dd></div>
+                <div><dt data-text="rowEjari">Ejari Fee (incl. Knowledge/Innovation)</dt><dd id="valEjari" dir="ltr">AED 0</dd></div>
+                <div><dt data-text="rowDewaDep">DEWA Deposit (refundable)</dt><dd id="valDewaDep" dir="ltr">AED 0</dd></div>
+                <div><dt data-text="rowDewaAct">DEWA Activation &amp; Meter Fee</dt><dd id="valDewaAct" dir="ltr">AED 0</dd></div>
+                <div id="rowChillerDepWrap" hidden><dt data-text="rowChillerDep">Chiller Deposit (refundable)</dt><dd id="valChillerDep" dir="ltr">AED 0</dd></div>
+                <div id="rowChillerSetWrap" hidden><dt data-text="rowChillerSet">Chiller Connection Fee</dt><dd id="valChillerSet" dir="ltr">AED 0</dd></div>
+                <div class="total-row"><dt data-text="rowMoveInTotal">Total Upfront Move-In</dt><dd id="valMoveInTotal" dir="ltr">AED 0</dd></div>
+              </dl>
+
+              <h3 class="sub-head" data-text="ongoingTitle">Ongoing &amp; Year-1 Summary</h3>
+              <dl class="cost-list compact tabular">
+                <div><dt data-text="rowHousingAnnual">Dubai Municipality Housing Fee (5%/yr on DEWA)</dt><dd id="valHousingAnnual" dir="ltr">AED 0</dd></div>
+                <div><dt data-text="rowHousingMonthly">Monthly Housing Fee on DEWA Bill (÷12)</dt><dd id="valHousingMonthly" dir="ltr">AED 0</dd></div>
+                <div><dt data-text="rowRemainingRent">Remaining Rent Cheques</dt><dd id="valRemainingRent" dir="ltr">AED 0</dd></div>
+                <div class="total-row"><dt data-text="rowYear1Sunk">True Year-1 Non-Refundable Cost</dt><dd id="valYear1Sunk" dir="ltr">AED 0</dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <section id="panelCheques" class="panel" aria-labelledby="tabChequesBtn">
+            <div class="card schedule-card">
+              <div class="card-head">
+                <h2 class="card-title" data-text="scheduleTitle">Post-Dated Cheque Schedule</h2>
+                <span id="chequeCountBadge" class="meta-pill" dir="ltr">4</span>
+              </div>
+              <div class="table-wrap">
+                <table class="cheque-table tabular">
+                  <thead>
+                    <tr>
+                      <th data-text="colNo">#</th>
+                      <th data-text="colDate">Due Date</th>
+                      <th class="num" data-text="colAmount">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="chequeBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div id="resultsFooter" class="results-footer">
+          <div class="action-bar">
+            <button id="copySummaryBtn" type="button" class="btn-primary">
+              <svg class="inline-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-text="copySummary">Copy Summary</span>
+            </button>
+            <button id="exportCsvBtn" type="button" class="btn-secondary">
+              <svg class="inline-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+              <span data-text="exportCsv">Export CSV</span>
+            </button>
+            <button id="printBtn" type="button" class="btn-secondary">
+              <svg class="inline-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>
+              <span data-text="printSheet">Print A4</span>
+            </button>
+          </div>
+
+          <p class="disclaimer" data-text="disclaimerShort">Dubai, UAE estimation only (not legal/financial advice). 2025–2026 DLD/DEWA/Municipality baseline.</p>
+        </div>
+      </div>
+    </div>
   </main>
+
   <dialog aria-labelledby="guide">
-    <form method="dialog">
-      <h2 id="guide" data-text="help">Help</h2>
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help &amp; Settings</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
-    <div class="lang-row">
-      <label for="language" data-text="language">Language</label>
-      <select id="language" aria-label="Language"></select>
+
+    <div class="dialog-top-actions">
+      <div class="lang-row">
+        <label for="language" data-text="language">Language</label>
+        <select id="language" aria-label="Language"></select>
+      </div>
+      <button id="share" type="button" data-text="share">Share</button>
     </div>
-    <button id="share" type="button" data-text="share">Share</button>
+
+    <div class="guide-body">
+      <h3 data-text="guideTitle">Dubai Rent &amp; Ejari Quick Guide</h3>
+      <p data-text="guideSec1"></p>
+      <p data-text="guideSec2"></p>
+      <p data-text="guideSec3"></p>
+      <p class="disclaimer" data-text="disclaimerFull"></p>
+    </div>
+
     <!-- web:install -->
     <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
     <p data-text="browserUpdates"></p>
@@ -68,6 +326,7 @@
     <h3>Android</h3>
     <p data-text="installAndroid"></p>
     <!-- /web:install -->
+
     <footer>
       <p data-text="author"></p>
       <div class="footer-links">
@@ -77,6 +336,10 @@
       </div>
     </footer>
   </dialog>
-  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastUndo" type="button" class="toast-undo" hidden data-text="undo">Undo</button>
+  </div>
 </body>
 </html>

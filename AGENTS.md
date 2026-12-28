@@ -22,4 +22,11 @@
 
 ## 本專案特有需求
 
-由接手 AI 依需求填入。
+- **分類歸屬**：**(A) 類硬法規／硬格式地區限定 App**，ISO 3166-1 alpha-2 `data-region="AE"`（United Arab Emirates / Dubai）。
+- **核心法規常數與邊界**：
+  - `calc.js` 導出標準機器可讀常數 `LAW_META`（`region: 'AE'`、`taxYear: '2025-2026'`、`effectiveFrom: '2025-01-01'`、`reviewDue: '2026-12-31'`、`authority: 'Dubai Land Department (RERA) · DEWA · Dubai Municipality'`、`officialUrl: 'https://dubailand.gov.ae/'`）。
+  - 系統日期超過 `LAW_META.reviewDue` 時自動顯示 `#lawDueBanner` 低調黃條警示，並保持試算開放。
+  - 全數金額以整數 `fils`（`1 AED = 100 fils`）計算，支票拆算餘數分配至前 N 張，保證 `sum(cheques) === annualRentFils`。
+  - 支票到期日採 `Date.UTC()` 月底夾緊，避免 DST ±1 天誤差。
+- **語系政策**：`v001 · Beta` 採雙語 `[ar, en]`（支援阿拉伯文 `dir="rtl"` 與英文備援），`#language` 與 `#share` 均收進「？」彈窗頂端，`#moreApps` 置於「？」彈窗底部。摘除 `Beta` 轉正式版前須依 `languages.md` 補齊全 18 語 UI。
+- **A4 列印**：`@media print` 僅顯示報表區與 `#heroCard`，隱藏 `#fatalBanner`、`.topbar`、`#panelSetup` 與行動頁籤；`[hidden]` 限縮於 `@media screen`。

@@ -1,42 +1,40 @@
-# ae-ejari-chiller
+# Dubai Rent & Ejari Costs (`ae-ejari-chiller`)
 
-A starter counter for iPhone, iPad, Android phones and tablets, and desktop browsers. Press + or − to count. Clear resets the value. The count is kept in memory.
+An offline-first UAE / Dubai tenancy move-in cost and post-dated cheque calculator for phones, tablets, and desktop browsers (`data-region="AE"` · `v001 · Beta`).
+
+## What it calculates
+
+- **Post-dated rent cheques**: Splits annual rent into **1, 2, 4, 6, or 12 cheques** using exact integer *fils* arithmetic (zero rounding drift) and UTC month-end date clamping.
+- **Security deposit**: **5%** (unfurnished) or **10%** (furnished), separated into refundable deposits.
+- **Agency fee + UAE VAT**: Standard **5% agency commission + 5% VAT** (5.25% effective), optional **0% direct-from-landlord**, and an optional **AED 5,000 minimum floor** toggle.
+- **Ejari registration**: **Dubai REST (AED 177.75)**, **Trustee Center (AED 219.75)**, or **AED 0**.
+- **DEWA & Chiller**: **AED 2,000** (apartment) or **AED 4,000** (villa) refundable DEWA deposit + **AED 155** activation/registration, plus **Chiller-Free (AED 0)** vs **District Cooling (+AED 2,000 deposit + AED 100 setup)**.
+- **Dubai Municipality Housing Fee**: **5% of annual rent** split across 12 monthly DEWA bills (with optional UAE National owner-occupier exemption toggle).
+- **Exports & Print**: Copy text summary, export UTF-8 BOM CSV (with formula-injection escaping), and print a clean A4 summary sheet from any view.
+
+## Languages & privacy
+
+- **Beta Bilingual (`[ar, en]`)**: Full Arabic (`dir="rtl"`) and English (`dir="ltr"`) UI with automatic primary-language fallback (`navigator.languages?.[0]` → `en`).
+- **100% Local**: Zero backend, zero third-party CDNs, zero data uploads. Preferences stay in `localStorage`.
 
 ## Page views
 
-On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/ae-ejari-chiller/`. The request uses a fixed title and a random cache buster. It excludes URL parameters, fragments, user input and actions. Local previews, offline launches and downloaded files skip counting.
+On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/ae-ejari-chiller/`. Local previews, offline launches, and downloaded HTML files skip counting.
 
 ## Updates and offline use
 
-Browser tabs check for a new release each time you open or reload the page. An installed app keeps a separate copy. Use **? → Check for updates and install** in the installed app to upgrade it. If you have work in progress, reopen the app after finishing. Both modes can use their last complete copy offline. Clearing site data can remove cached versions.
-
-To keep a version, download its offline HTML before updating. The saved file stays on that version even when connected to the internet. Keep the old file and download a new copy after updating the website.
-
-With the page focused, use Ctrl+S, ⌘S or **? → Download offline HTML**. Open the saved file in a browser with JavaScript enabled. Download it again for updates.
-
-For iPhone and iPad, use Safari’s Share menu and Add to Home Screen. For Android phones and tablets, open Chrome’s menu and choose Install or Add to Home screen. Launch once online to cache the app.
-
-Automatic uses the browser’s primary language or English if unsupported. Choose from 18 languages. Only the language preference is saved locally.
-
-## Version history
-
-Open Help (?) and expand **Version history** while online. The three most recent older releases appear first. Choose **Open** to try a fixed version in a separate tab or **Download** to keep its standalone HTML. Each release has separate preferences. Your current tab and installed version stay in place.
-
-On an authorized release, `node tools/publish.mjs` archives the previous published build and keeps the preview number. Verify the previous deployment first. To backfill a reviewed release, run `node tools/history.mjs <full-commit-id>` with its confirmed Git ID on the history of `origin/main`. Check the resulting `history/index.json`, matching HTML, license and isolated storage. Exclude unsafe versions in `tools/blocked-versions.json` and remove their files and index entries.
+Browser tabs check for updates when opened. Installed apps update on demand via **? → Check for updates and install**. Use Ctrl+S, ⌘S, or **? → Download offline HTML** to save a standalone single-file copy.
 
 ## Development
 
-Use Node.js 22.15+ or 24+ and Git. Run from the project root.
+Use Node.js 22.15+ or 24+ and Git. Run from the project root:
 
 ```sh
 node tools/prepare-preview.mjs
 node --test tools/verify.mjs
-node tools/preview.mjs
+node ../webapp-kit/tools/stability-lint.mjs . --strict
+node ../webapp-kit/tools/stability-smoke.mjs ae-ejari-chiller
 ```
-
-Check that origin/main reflects the last push. The first preview uses v001. Changes after a release use its next number. Starting the preview server also prepares the version and offline build. Repeat the preparation command after edits to regenerate the download without advancing the number. An unchanged published checkout keeps its original version.
-
-Open [the preview](http://127.0.0.1:4173/). A different port can be passed as the last argument. After release authorization, use `node tools/publish.mjs` on clean main with the confirmed origin. Fill all 18 localized display names in `tools/directory-names.json` before publishing. Both Chinese entries need Chinese text. The initial test skips an entirely blank map. The publisher always checks the names before archiving or pushing and verifies the preview number against the remote. The publisher uses the sibling webapp-kit and webApps checkouts and authenticated GitHub CLI to verify the public deployment and update the shared directory. Retry the same command after fixing a failed sync. Check the live UI separately.
 
 ## Author and license
 
