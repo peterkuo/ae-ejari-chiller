@@ -1,0 +1,269 @@
+{
+  "amount": {
+    "digits": 2,
+    "decimal": ".",
+    "group": ",",
+    "allowGrouping": false,
+    "allowSpaceGrouping": false,
+    "signed": false,
+    "empty": null,
+    "zero": null,
+    "grouped": [
+      "100,000.00",
+      null
+    ],
+    "min": "100",
+    "max": "5000000000",
+    "extra": [
+      [
+        "60000",
+        6000000
+      ],
+      [
+        "100000.00",
+        10000000
+      ],
+      [
+        "123456.78",
+        12345678
+      ],
+      [
+        "-1.00",
+        null
+      ],
+      [
+        "100000.123",
+        null
+      ]
+    ],
+    "basis": "AE-EJARI-RENT: Strict positive AED annual rent parser (1.00..50000000.00, 2 decimal places / fils, ungrouped, unsigned)"
+  },
+  "fields": {
+    "annualRentField": {
+      "field": "annualRentAed",
+      "outputId": "housingFeeAnnualAed",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "100000.00",
+        500000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "0.00",
+          null
+        ],
+        [
+          "-100.00",
+          null
+        ],
+        [
+          "50000000.01",
+          null
+        ],
+        [
+          "100,000.00",
+          null
+        ],
+        [
+          "100000.123",
+          null
+        ]
+      ],
+      "basis": "Annual Ejari rent in AED (1.00..50000000.00, ungrouped, <=2dp)"
+    },
+    "annualChillerField": {
+      "field": "annualChillerFeeAed",
+      "outputId": "chillerDepositAed",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "6000.00",
+        200000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "1000000.01",
+          null
+        ],
+        [
+          "6,000.00",
+          null
+        ],
+        [
+          "6000.123",
+          null
+        ]
+      ],
+      "basis": "Annual district cooling / chiller charge in AED (0.00..1000000.00, ungrouped, <=2dp)"
+    },
+    "furnishedField": {
+      "field": "furnished",
+      "outputId": "securityDepositAed",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "true",
+        1000000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "yes",
+          null
+        ],
+        [
+          "semi",
+          null
+        ]
+      ],
+      "basis": "Furnishing status enum (false / true)"
+    },
+    "ejariChannelField": {
+      "field": "ejariChannel",
+      "outputId": "ejariFeeAed",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "trustee_center",
+        22000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "rest",
+          null
+        ],
+        [
+          "none",
+          null
+        ]
+      ],
+      "basis": "Ejari registration channel enum (online_rest / trustee_center)"
+    },
+    "chequeCountField": {
+      "field": "chequeCount",
+      "outputId": "firstChequeAed",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "2",
+        5000000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "3",
+          null
+        ],
+        [
+          "0",
+          null
+        ]
+      ],
+      "basis": "Cheque count enum (1 / 2 / 4 / 6 / 12)"
+    },
+    "propertyTypeField": {
+      "field": "propertyType",
+      "outputId": "dewaDepositAed",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "villa",
+        400000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "townhouse",
+          null
+        ],
+        [
+          "office",
+          null
+        ]
+      ],
+      "basis": "Property type enum for DEWA deposit (apartment / villa)"
+    },
+    "brokerageModeField": {
+      "field": "brokerageMode",
+      "outputId": "brokerageTotalAed",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "direct_0pct",
+        0
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "2pct",
+          null
+        ],
+        [
+          "custom",
+          null
+        ]
+      ],
+      "basis": "Brokerage commission enum (standard_5pct_vat / direct_0pct)"
+    }
+  },
+  "boundaries": {
+    "chillerDepositTrigger": {
+      "field": "annualChillerFeeAed",
+      "outputId": "chillerDepositAed",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "0.00",
+        0
+      ],
+      "at": [
+        "0.01",
+        200000
+      ],
+      "after": [
+        "6000.00",
+        200000
+      ],
+      "basis": "District cooling refundable deposit AED 2,000 triggers whenever annualChillerFeeAed > 0.00"
+    },
+    "rentLowerBound": {
+      "field": "annualRentAed",
+      "outputId": "housingFeeAnnualAed",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "1.00",
+        5
+      ],
+      "at": [
+        "20.00",
+        100
+      ],
+      "after": [
+        "100.00",
+        500
+      ],
+      "basis": "5% Dubai Municipality housing fee at minimal positive rent boundaries"
+    }
+  }
+}

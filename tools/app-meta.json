@@ -1,0 +1,76 @@
+{
+  "slug": "ae-ejari-chiller",
+  "region": "AE",
+  "modelFamily": "M11",
+  "defaultLang": "en",
+  "themeColor": "#0f766e",
+  "bgColor": "#f7f7f4",
+  "displayNameEn": "Dubai Rent & Ejari Costs (UAE)",
+  "displayNameZh": "杜拜租屋總成本與支票拆算（阿聯酋）",
+  "shortName": "Dubai Ejari & Rent",
+  "descriptionEn": "Calculate 2026 Dubai tenancy costs offline: Ejari registration (AED 177.75 Dubai REST / AED 220 Trustee), 5% DEWA housing fee, 5%/10% security deposit, annual chiller fee & deposit, 5%+VAT brokerage, DEWA deposit, and 1–12 rent cheques.",
+  "langs": ["en", "ar", "zh-TW"],
+  "presets": {
+    "apt100k": {
+      "annualRentAed": "100000.00",
+      "annualChillerFeeAed": "0.00",
+      "furnished": "false",
+      "ejariChannel": "online_rest",
+      "chequeCount": "4",
+      "propertyType": "apartment",
+      "brokerageMode": "standard_5pct_vat"
+    },
+    "furn120k": {
+      "annualRentAed": "120000.00",
+      "annualChillerFeeAed": "0.00",
+      "furnished": "true",
+      "ejariChannel": "online_rest",
+      "chequeCount": "4",
+      "propertyType": "apartment",
+      "brokerageMode": "standard_5pct_vat"
+    },
+    "chiller90k": {
+      "annualRentAed": "90000.00",
+      "annualChillerFeeAed": "6000.00",
+      "furnished": "false",
+      "ejariChannel": "online_rest",
+      "chequeCount": "4",
+      "propertyType": "apartment",
+      "brokerageMode": "standard_5pct_vat"
+    },
+    "villa240k": {
+      "annualRentAed": "240000.00",
+      "annualChillerFeeAed": "0.00",
+      "furnished": "false",
+      "ejariChannel": "trustee_center",
+      "chequeCount": "2",
+      "propertyType": "villa",
+      "brokerageMode": "standard_5pct_vat"
+    }
+  },
+  "directoryNames": {
+    "en": "Dubai Rent & Ejari Costs (UAE)",
+    "zh-TW": "杜拜租屋總成本與支票拆算（阿聯酋）",
+    "zh-CN": "迪拜租房总成本与支票拆分（阿联酋）",
+    "ja": "ドバイ賃貸・Ejari費用計算（UAE）",
+    "ko": "두바이 임대·Ejari 비용 계산기 (UAE)",
+    "es": "Alquiler y Ejari en Dubái (EAU)",
+    "pt": "Aluguel e Ejari em Dubai (EAU)",
+    "fr": "Loyer et Ejari à Dubaï (EAU)",
+    "de": "Miete & Ejari Dubai (VAE)",
+    "it": "Affitto ed Ejari a Dubai (EAU)",
+    "ru": "Аренда и Ejari в Дубае (ОАЭ)",
+    "tr": "Dubai Kira ve Ejari Hesaplayıcı (BAE)",
+    "ar": "تكاليف الإيجار وإيجاري في دبي (الإمارات)",
+    "hi": "दुबई किराया और इज़ारी लागत (UAE)",
+    "bn": "দুবাই ভাড়া ও ইজারি খরচ (UAE)",
+    "id": "Biaya Sewa & Ejari Dubai (UEA)",
+    "vi": "Chi phí thuê nhà & Ejari Dubai (UAE)",
+    "th": "ค่าเช่าบ้านและ Ejari ดูไบ (UAE)"
+  },
+  "lawScopeZh": "阿聯酋杜拜（DLD / RERA / DEWA / FTA）2026 租屋總成本（Ejari 線上 AED 177.75／託管中心 AED 220.00、5% 市政房屋費、5%/10% 押金、年度冷氣 Chiller 費用與押金、5%+5% VAT 仲介費、DEWA 押金與支票拆算）之桌機雙欄、手機觸控與 A4 列印",
+  "taskSummaryZh": "阿聯酋杜拜租屋 Ejari、5% 房屋費、押金、冷氣 Chiller、仲介費與支票拆算 2026 即時試算、情境預設、CSV 匯出與 A4 列印",
+  "phoneMinimumZh": "觸控目標 ≥ 44px，首屏即見 3 項核心 KPI 指標（實質年總成本、入住頭期現金、月繳房屋費）與完整明細",
+  "phoneReasonZh": "行動裝置快速核對 2026 杜拜租屋 Ejari 規費、冷氣年費、押金與首期入住現金",
+  "desktopReasonZh": "桌面瀏覽器核對 2026 DLD/DEWA 官方費率明細、支票拆算與 A4 列印存檔"
+}

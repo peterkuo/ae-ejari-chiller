@@ -1,0 +1,14 @@
+{
+  "shellVersion": "1.1.0-shell",
+  "slug": "ae-ejari-chiller",
+  "defaultLang": "en",
+  "accent": "#0f766e",
+  "accentSoft": "#f0fdfa",
+  "hashes": {
+    "calc-shell.js": "b0179bcbbbf1a5904df55312889423a5b1330aedc36fe9255d317654d29b877f",
+    "sw.js": "f2ccb9c7d427d5f323ed30bd0b88fc88a9e40529a8fdd75db22a544fd75bcbe7",
+    "site.js": "d9f1af561f342428e7e432bf7ac1130a70b29a287e52c227ce68383b07305666",
+    "download.js": "3cd2b4a8508a3802796170a256a5378cd0a9f9748906c2bb72446e37f269beba",
+    "style.css": "e08aa516695755d4378d8a67843fb65bbca44729a08509923f4e57b2fcf03d11"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "version": "1.2.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "AE-EJARI-RENT: Strict positive AED annual rent parser (1.00..50000000.00, 2 decimal places / fils, ungrouped, unsigned)",
+      "regional": true
+    },
+    "annualRentField": {
+      "kind": "field",
+      "basis": "Annual Ejari rent in AED (1.00..50000000.00, ungrouped, <=2dp)",
+      "regional": true
+    },
+    "annualChillerField": {
+      "kind": "field",
+      "basis": "Annual district cooling / chiller charge in AED (0.00..1000000.00, ungrouped, <=2dp)",
+      "regional": true
+    },
+    "furnishedField": {
+      "kind": "field",
+      "basis": "Furnishing status enum (false / true)",
+      "regional": true
+    },
+    "ejariChannelField": {
+      "kind": "field",
+      "basis": "Ejari registration channel enum (online_rest / trustee_center)",
+      "regional": true
+    },
+    "chequeCountField": {
+      "kind": "field",
+      "basis": "Cheque count enum (1 / 2 / 4 / 6 / 12)",
+      "regional": true
+    },
+    "propertyTypeField": {
+      "kind": "field",
+      "basis": "Property type enum for DEWA deposit (apartment / villa)",
+      "regional": true
+    },
+    "brokerageModeField": {
+      "kind": "field",
+      "basis": "Brokerage commission enum (standard_5pct_vat / direct_0pct)",
+      "regional": true
+    },
+    "chillerDepositTrigger": {
+      "kind": "boundary",
+      "basis": "District cooling refundable deposit AED 2,000 triggers whenever annualChillerFeeAed > 0.00",
+      "regional": true
+    },
+    "rentLowerBound": {
+      "kind": "boundary",
+      "basis": "5% Dubai Municipality housing fee at minimal positive rent boundaries",
+      "regional": true
+    }
+  }
+}

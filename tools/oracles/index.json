@@ -1,0 +1,1372 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "ae-ejari-chiller",
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": null,
+      "grouped": [
+        "100,000.00",
+        null
+      ],
+      "min": "100",
+      "max": "5000000000",
+      "extra": [
+        [
+          "60000",
+          6000000
+        ],
+        [
+          "100000.00",
+          10000000
+        ],
+        [
+          "123456.78",
+          12345678
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "100000.123",
+          null
+        ]
+      ],
+      "basis": "AE-EJARI-RENT: Strict positive AED annual rent parser (1.00..50000000.00, 2 decimal places / fils, ungrouped, unsigned)"
+    },
+    "fields": {
+      "annualRentField": {
+        "field": "annualRentAed",
+        "outputId": "housingFeeAnnualAed",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "100000.00",
+          500000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0.00",
+            null
+          ],
+          [
+            "-100.00",
+            null
+          ],
+          [
+            "50000000.01",
+            null
+          ],
+          [
+            "100,000.00",
+            null
+          ],
+          [
+            "100000.123",
+            null
+          ]
+        ],
+        "basis": "Annual Ejari rent in AED (1.00..50000000.00, ungrouped, <=2dp)"
+      },
+      "annualChillerField": {
+        "field": "annualChillerFeeAed",
+        "outputId": "chillerDepositAed",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "6000.00",
+          200000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "1000000.01",
+            null
+          ],
+          [
+            "6,000.00",
+            null
+          ],
+          [
+            "6000.123",
+            null
+          ]
+        ],
+        "basis": "Annual district cooling / chiller charge in AED (0.00..1000000.00, ungrouped, <=2dp)"
+      },
+      "furnishedField": {
+        "field": "furnished",
+        "outputId": "securityDepositAed",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "true",
+          1000000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "yes",
+            null
+          ],
+          [
+            "semi",
+            null
+          ]
+        ],
+        "basis": "Furnishing status enum (false / true)"
+      },
+      "ejariChannelField": {
+        "field": "ejariChannel",
+        "outputId": "ejariFeeAed",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "trustee_center",
+          22000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "rest",
+            null
+          ],
+          [
+            "none",
+            null
+          ]
+        ],
+        "basis": "Ejari registration channel enum (online_rest / trustee_center)"
+      },
+      "chequeCountField": {
+        "field": "chequeCount",
+        "outputId": "firstChequeAed",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "2",
+          5000000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "3",
+            null
+          ],
+          [
+            "0",
+            null
+          ]
+        ],
+        "basis": "Cheque count enum (1 / 2 / 4 / 6 / 12)"
+      },
+      "propertyTypeField": {
+        "field": "propertyType",
+        "outputId": "dewaDepositAed",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "villa",
+          400000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "townhouse",
+            null
+          ],
+          [
+            "office",
+            null
+          ]
+        ],
+        "basis": "Property type enum for DEWA deposit (apartment / villa)"
+      },
+      "brokerageModeField": {
+        "field": "brokerageMode",
+        "outputId": "brokerageTotalAed",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "direct_0pct",
+          0
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "2pct",
+            null
+          ],
+          [
+            "custom",
+            null
+          ]
+        ],
+        "basis": "Brokerage commission enum (standard_5pct_vat / direct_0pct)"
+      }
+    },
+    "boundaries": {
+      "chillerDepositTrigger": {
+        "field": "annualChillerFeeAed",
+        "outputId": "chillerDepositAed",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "0.00",
+          0
+        ],
+        "at": [
+          "0.01",
+          200000
+        ],
+        "after": [
+          "6000.00",
+          200000
+        ],
+        "basis": "District cooling refundable deposit AED 2,000 triggers whenever annualChillerFeeAed > 0.00"
+      },
+      "rentLowerBound": {
+        "field": "annualRentAed",
+        "outputId": "housingFeeAnnualAed",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "1.00",
+          5
+        ],
+        "at": [
+          "20.00",
+          100
+        ],
+        "after": [
+          "100.00",
+          500
+        ],
+        "basis": "5% Dubai Municipality housing fee at minimal positive rent boundaries"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "O01",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "100000.00",
+        "annualChillerFeeAed": "0.00",
+        "furnished": "false",
+        "ejariChannel": "online_rest",
+        "chequeCount": "4",
+        "propertyType": "apartment",
+        "brokerageMode": "standard_5pct_vat"
+      },
+      "expected": {
+        "ejariFeeAed": 17775,
+        "housingFeeAnnualAed": 500000,
+        "housingFeeMonthlyAed": 41667,
+        "securityDepositAed": 500000,
+        "effectiveAnnualCostAed": 10517775,
+        "effectiveMonthlyCostAed": 876481,
+        "firstChequeAed": 2500000,
+        "brokerageBaseAed": 500000,
+        "brokerageVatAed": 25000,
+        "brokerageTotalAed": 525000,
+        "dewaDepositAed": 200000,
+        "dewaActivationAed": 15500,
+        "chillerDepositAed": 0,
+        "refundableDepositsAed": 700000,
+        "upfrontNonRefundableAed": 558275,
+        "totalMoveInCashAed": 3758275,
+        "year1TotalSunkCostAed": 11058275,
+        "depositRatePct": 5,
+        "hasChillerFee": false
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 1: AED 100k unfurnished, online Ejari, chiller-free — 100k*5%=5k housing (416.67/mo), 5k deposit, 177.75 Ejari, effAnnual=105,177.75"
+      ]
+    },
+    {
+      "id": "O02",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "120000.00",
+        "annualChillerFeeAed": "0.00",
+        "furnished": "true",
+        "ejariChannel": "online_rest",
+        "chequeCount": "4",
+        "propertyType": "apartment",
+        "brokerageMode": "standard_5pct_vat"
+      },
+      "expected": {
+        "ejariFeeAed": 17775,
+        "housingFeeAnnualAed": 600000,
+        "housingFeeMonthlyAed": 50000,
+        "securityDepositAed": 1200000,
+        "effectiveAnnualCostAed": 12617775,
+        "effectiveMonthlyCostAed": 1051481,
+        "firstChequeAed": 3000000,
+        "brokerageTotalAed": 630000,
+        "refundableDepositsAed": 1400000,
+        "totalMoveInCashAed": 5063275,
+        "depositRatePct": 10
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 2: AED 120k furnished, online Ejari, chiller-free — 120k*10%=12k deposit, 120k*5%=6k housing (500/mo), effAnnual=126,177.75"
+      ]
+    },
+    {
+      "id": "O03",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "100000.00",
+        "annualChillerFeeAed": "0.00",
+        "furnished": "false",
+        "ejariChannel": "trustee_center",
+        "chequeCount": "4",
+        "propertyType": "apartment",
+        "brokerageMode": "standard_5pct_vat"
+      },
+      "expected": {
+        "ejariFeeAed": 22000,
+        "housingFeeAnnualAed": 500000,
+        "securityDepositAed": 500000,
+        "effectiveAnnualCostAed": 10522000,
+        "effectiveMonthlyCostAed": 876833,
+        "upfrontNonRefundableAed": 562500,
+        "totalMoveInCashAed": 3762500,
+        "year1TotalSunkCostAed": 11062500
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 3: AED 100k unfurnished, Trustee Center Ejari (AED 220.00) — Trustee Ejari=AED 220.00 exact (fixes legacy 219.75); effAnnual=105,220.00"
+      ]
+    },
+    {
+      "id": "O04",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "90000.00",
+        "annualChillerFeeAed": "6000.00",
+        "furnished": "false",
+        "ejariChannel": "online_rest",
+        "chequeCount": "4",
+        "propertyType": "apartment",
+        "brokerageMode": "standard_5pct_vat"
+      },
+      "expected": {
+        "ejariFeeAed": 17775,
+        "housingFeeAnnualAed": 450000,
+        "housingFeeMonthlyAed": 37500,
+        "securityDepositAed": 450000,
+        "chillerDepositAed": 200000,
+        "refundableDepositsAed": 850000,
+        "effectiveAnnualCostAed": 10067775,
+        "effectiveMonthlyCostAed": 838981,
+        "hasChillerFee": true
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 4: AED 90k rent + AED 6,000 annual chiller, online Ejari — 90k+4.5k+177.75+6k=100,677.75; chillerDeposit=2,000"
+      ]
+    },
+    {
+      "id": "O05",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "60000.00",
+        "annualChillerFeeAed": "0.00",
+        "furnished": "false",
+        "ejariChannel": "online_rest",
+        "chequeCount": "4",
+        "propertyType": "apartment",
+        "brokerageMode": "standard_5pct_vat"
+      },
+      "expected": {
+        "ejariFeeAed": 17775,
+        "housingFeeAnnualAed": 300000,
+        "housingFeeMonthlyAed": 25000,
+        "securityDepositAed": 300000,
+        "effectiveAnnualCostAed": 6317775,
+        "effectiveMonthlyCostAed": 526481,
+        "firstChequeAed": 1500000,
+        "brokerageTotalAed": 315000,
+        "totalMoveInCashAed": 2348275
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5: AED 60k unfurnished, online Ejari, chiller-free — 60k*5%=3k deposit & 3k housing (250/mo), effAnnual=63,177.75"
+      ]
+    },
+    {
+      "id": "O06",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "100000.00",
+        "annualChillerFeeAed": "0.00",
+        "furnished": "false",
+        "ejariChannel": "online_rest",
+        "chequeCount": "4",
+        "propertyType": "apartment",
+        "brokerageMode": "direct_0pct"
+      },
+      "expected": {
+        "brokerageBaseAed": 0,
+        "brokerageVatAed": 0,
+        "brokerageTotalAed": 0,
+        "upfrontNonRefundableAed": 33275,
+        "totalMoveInCashAed": 3233275,
+        "year1TotalSunkCostAed": 10533275
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "Direct landlord (0% brokerage) on AED 100k apartment — 0% brokerage -> upfrontNonRef=177.75+155=332.75; moveIn=25k+7k+332.75=32,332.75"
+      ]
+    },
+    {
+      "id": "O07",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "240000.00",
+        "annualChillerFeeAed": "0.00",
+        "furnished": "false",
+        "ejariChannel": "trustee_center",
+        "chequeCount": "2",
+        "propertyType": "villa",
+        "brokerageMode": "standard_5pct_vat"
+      },
+      "expected": {
+        "ejariFeeAed": 22000,
+        "housingFeeAnnualAed": 1200000,
+        "housingFeeMonthlyAed": 100000,
+        "securityDepositAed": 1200000,
+        "dewaDepositAed": 400000,
+        "refundableDepositsAed": 1600000,
+        "firstChequeAed": 12000000,
+        "remainingRentAed": 12000000,
+        "brokerageBaseAed": 1200000,
+        "brokerageVatAed": 60000,
+        "brokerageTotalAed": 1260000,
+        "upfrontNonRefundableAed": 1297500,
+        "totalMoveInCashAed": 14897500,
+        "effectiveAnnualCostAed": 25222000
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "Villa property type triggers AED 4,000 DEWA deposit (AED 240k, 2 cheques, Trustee) — Villa DEWA=4k, 2 chq=120k, brok=12.6k, Ejari=220, moveIn=148,975.00"
+      ]
+    },
+    {
+      "id": "O08",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "85000.00",
+        "annualChillerFeeAed": "0.00",
+        "furnished": "false",
+        "ejariChannel": "online_rest",
+        "chequeCount": "1",
+        "propertyType": "apartment",
+        "brokerageMode": "standard_5pct_vat"
+      },
+      "expected": {
+        "firstChequeAed": 8500000,
+        "remainingRentAed": 0,
+        "securityDepositAed": 425000,
+        "housingFeeAnnualAed": 425000,
+        "housingFeeMonthlyAed": 35417,
+        "brokerageBaseAed": 425000,
+        "brokerageVatAed": 21250,
+        "brokerageTotalAed": 446250,
+        "effectiveAnnualCostAed": 8942775
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "1 cheque upfront on AED 85k unfurnished apartment — 1 cheque=85k, rem=0, housing=4,250 (354.17/mo), brok=4,462.50"
+      ]
+    },
+    {
+      "id": "O09",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "120000.00",
+        "annualChillerFeeAed": "0.00",
+        "furnished": "false",
+        "ejariChannel": "online_rest",
+        "chequeCount": "6",
+        "propertyType": "apartment",
+        "brokerageMode": "standard_5pct_vat"
+      },
+      "expected": {
+        "firstChequeAed": 2000000,
+        "remainingRentAed": 10000000,
+        "housingFeeAnnualAed": 600000,
+        "housingFeeMonthlyAed": 50000
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "6 cheques on AED 120k apartment — 120k / 6 = 20,000 first cheque, 100,000 remaining"
+      ]
+    },
+    {
+      "id": "O10",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "120000.00",
+        "annualChillerFeeAed": "0.00",
+        "furnished": "false",
+        "ejariChannel": "online_rest",
+        "chequeCount": "12",
+        "propertyType": "apartment",
+        "brokerageMode": "standard_5pct_vat"
+      },
+      "expected": {
+        "firstChequeAed": 1000000,
+        "remainingRentAed": 11000000,
+        "housingFeeMonthlyAed": 50000
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "12 cheques on AED 120k apartment — 120k / 12 = 10,000 first cheque, 110,000 remaining"
+      ]
+    },
+    {
+      "id": "O11",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "100000.00",
+        "annualChillerFeeAed": "0.00",
+        "furnished": "false",
+        "ejariChannel": "online_rest",
+        "chequeCount": "12",
+        "propertyType": "apartment",
+        "brokerageMode": "standard_5pct_vat"
+      },
+      "expected": {
+        "firstChequeAed": 833333,
+        "remainingRentAed": 9166667
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "12 cheques on AED 100k (HALF_UP rounding: 8,333.33) — 10000000 / 12 = 833333.33 -> 833333 fils (8,333.33), rem=91,666.67"
+      ]
+    },
+    {
+      "id": "O12",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "100000.00",
+        "annualChillerFeeAed": "0.00",
+        "furnished": "false",
+        "ejariChannel": "online_rest",
+        "chequeCount": "6",
+        "propertyType": "apartment",
+        "brokerageMode": "standard_5pct_vat"
+      },
+      "expected": {
+        "firstChequeAed": 1666667,
+        "remainingRentAed": 8333333
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "6 cheques on AED 100k (HALF_UP rounding: 16,666.67) — 10000000 / 6 = 1666666.67 -> 1666667 fils (16,666.67), rem=83,333.33"
+      ]
+    },
+    {
+      "id": "O13",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "360000.00",
+        "annualChillerFeeAed": "12000.00",
+        "furnished": "true",
+        "ejariChannel": "trustee_center",
+        "chequeCount": "2",
+        "propertyType": "villa",
+        "brokerageMode": "standard_5pct_vat"
+      },
+      "expected": {
+        "ejariFeeAed": 22000,
+        "housingFeeAnnualAed": 1800000,
+        "housingFeeMonthlyAed": 150000,
+        "securityDepositAed": 3600000,
+        "dewaDepositAed": 400000,
+        "chillerDepositAed": 200000,
+        "refundableDepositsAed": 4200000,
+        "brokerageTotalAed": 1890000,
+        "upfrontNonRefundableAed": 1927500,
+        "firstChequeAed": 18000000,
+        "totalMoveInCashAed": 24127500,
+        "effectiveAnnualCostAed": 39022000,
+        "effectiveMonthlyCostAed": 3251833
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "Furnished villa AED 360k + AED 12k chiller, Trustee Ejari, 2 cheques — 360k+18k+220+12k=390,220; dep=36k+4k+2k=42k; moveIn=180k+42k+19,275=241,275"
+      ]
+    },
+    {
+      "id": "O14",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "100000.00",
+        "annualChillerFeeAed": "0.01",
+        "furnished": "false",
+        "ejariChannel": "online_rest",
+        "chequeCount": "4",
+        "propertyType": "apartment",
+        "brokerageMode": "standard_5pct_vat"
+      },
+      "expected": {
+        "chillerDepositAed": 200000,
+        "hasChillerFee": true,
+        "effectiveAnnualCostAed": 10517776,
+        "refundableDepositsAed": 900000
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "Minimal chiller AED 0.01 triggers AED 2,000 district cooling deposit — annualChillerFeeAed=1 fil > 0 -> chillerDeposit=2,000, effAnnual=105,177.76"
+      ]
+    },
+    {
+      "id": "O15",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "45000.00",
+        "annualChillerFeeAed": "3600.00",
+        "furnished": "false",
+        "ejariChannel": "online_rest",
+        "chequeCount": "4",
+        "propertyType": "apartment",
+        "brokerageMode": "direct_0pct"
+      },
+      "expected": {
+        "ejariFeeAed": 17775,
+        "housingFeeAnnualAed": 225000,
+        "housingFeeMonthlyAed": 18750,
+        "securityDepositAed": 225000,
+        "chillerDepositAed": 200000,
+        "refundableDepositsAed": 625000,
+        "brokerageTotalAed": 0,
+        "upfrontNonRefundableAed": 33275,
+        "firstChequeAed": 1125000,
+        "totalMoveInCashAed": 1783275,
+        "effectiveAnnualCostAed": 5102775
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "Studio AED 45k unfurnished, 4 cheques, direct 0% brokerage, chiller AED 3,600 — 45k+2.25k+177.75+3.6k=51,027.75; moveIn=11,250+6,250+332.75=17,832.75"
+      ]
+    },
+    {
+      "id": "O16",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "55000.00",
+        "annualChillerFeeAed": "0.00",
+        "furnished": "true",
+        "ejariChannel": "trustee_center",
+        "chequeCount": "12",
+        "propertyType": "apartment",
+        "brokerageMode": "standard_5pct_vat"
+      },
+      "expected": {
+        "ejariFeeAed": 22000,
+        "housingFeeAnnualAed": 275000,
+        "housingFeeMonthlyAed": 22917,
+        "securityDepositAed": 550000,
+        "firstChequeAed": 458333,
+        "brokerageBaseAed": 275000,
+        "brokerageVatAed": 13750,
+        "brokerageTotalAed": 288750,
+        "effectiveAnnualCostAed": 5797000
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "Furnished studio AED 55k, 12 cheques, Trustee Ejari — 55k*10%=5.5k dep; 55k*5%=2,750 housing (229.17/mo); effAnnual=57,970"
+      ]
+    },
+    {
+      "id": "O17",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "160000.00",
+        "annualChillerFeeAed": "8400.00",
+        "furnished": "false",
+        "ejariChannel": "online_rest",
+        "chequeCount": "4",
+        "propertyType": "apartment",
+        "brokerageMode": "standard_5pct_vat"
+      },
+      "expected": {
+        "housingFeeAnnualAed": 800000,
+        "housingFeeMonthlyAed": 66667,
+        "securityDepositAed": 800000,
+        "chillerDepositAed": 200000,
+        "effectiveAnnualCostAed": 17657775,
+        "effectiveMonthlyCostAed": 1471481,
+        "brokerageTotalAed": 840000,
+        "firstChequeAed": 4000000,
+        "totalMoveInCashAed": 6073275
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "2BR Dubai Marina AED 160k unfurnished + AED 8,400 chiller, 4 cheques — 160k+8k+177.75+8.4k=176,577.75; moveIn=40k+12k+8,732.75=60,732.75"
+      ]
+    },
+    {
+      "id": "O18",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "135000.00",
+        "annualChillerFeeAed": "7200.00",
+        "furnished": "true",
+        "ejariChannel": "online_rest",
+        "chequeCount": "2",
+        "propertyType": "apartment",
+        "brokerageMode": "direct_0pct"
+      },
+      "expected": {
+        "housingFeeAnnualAed": 675000,
+        "housingFeeMonthlyAed": 56250,
+        "securityDepositAed": 1350000,
+        "chillerDepositAed": 200000,
+        "refundableDepositsAed": 1750000,
+        "brokerageTotalAed": 0,
+        "firstChequeAed": 6750000,
+        "totalMoveInCashAed": 8533275,
+        "effectiveAnnualCostAed": 14912775
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "Downtown 1BR AED 135k furnished + AED 7,200 chiller, 2 cheques, direct — 135k+6.75k+177.75+7.2k=149,127.75; moveIn=67.5k+17.5k+332.75=85,332.75"
+      ]
+    },
+    {
+      "id": "O19",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "72000.00",
+        "annualChillerFeeAed": "0.00",
+        "furnished": "false",
+        "ejariChannel": "online_rest",
+        "chequeCount": "6",
+        "propertyType": "apartment",
+        "brokerageMode": "standard_5pct_vat"
+      },
+      "expected": {
+        "housingFeeAnnualAed": 360000,
+        "housingFeeMonthlyAed": 30000,
+        "securityDepositAed": 360000,
+        "firstChequeAed": 1200000,
+        "remainingRentAed": 6000000,
+        "brokerageBaseAed": 360000,
+        "brokerageVatAed": 18000,
+        "brokerageTotalAed": 378000,
+        "effectiveAnnualCostAed": 7577775
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "JVC 1BR AED 72k unfurnished, chiller-free, 6 cheques — 72k*5%=3.6k (300/mo), 6 chq=12k, brok=3,780, effAnnual=75,777.75"
+      ]
+    },
+    {
+      "id": "O20",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "600000.00",
+        "annualChillerFeeAed": "18000.00",
+        "furnished": "true",
+        "ejariChannel": "trustee_center",
+        "chequeCount": "1",
+        "propertyType": "apartment",
+        "brokerageMode": "standard_5pct_vat"
+      },
+      "expected": {
+        "ejariFeeAed": 22000,
+        "housingFeeAnnualAed": 3000000,
+        "housingFeeMonthlyAed": 250000,
+        "securityDepositAed": 6000000,
+        "dewaDepositAed": 200000,
+        "chillerDepositAed": 200000,
+        "refundableDepositsAed": 6400000,
+        "brokerageBaseAed": 3000000,
+        "brokerageVatAed": 150000,
+        "brokerageTotalAed": 3150000,
+        "upfrontNonRefundableAed": 3187500,
+        "firstChequeAed": 60000000,
+        "totalMoveInCashAed": 69587500,
+        "effectiveAnnualCostAed": 64822000
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "Palm Jumeirah penthouse AED 600k furnished + AED 18k chiller, 1 cheque, Trustee — 600k+30k+220+18k=648,220; moveIn=600k+64k+31,875=695,875"
+      ]
+    },
+    {
+      "id": "O21",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "300000.00",
+        "annualChillerFeeAed": "0.00",
+        "furnished": "false",
+        "ejariChannel": "online_rest",
+        "chequeCount": "4",
+        "propertyType": "villa",
+        "brokerageMode": "direct_0pct"
+      },
+      "expected": {
+        "housingFeeAnnualAed": 1500000,
+        "housingFeeMonthlyAed": 125000,
+        "securityDepositAed": 1500000,
+        "dewaDepositAed": 400000,
+        "refundableDepositsAed": 1900000,
+        "brokerageTotalAed": 0,
+        "firstChequeAed": 7500000,
+        "totalMoveInCashAed": 9433275,
+        "effectiveAnnualCostAed": 31517775
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "Arabian Ranches villa AED 300k unfurnished, chiller-free, 4 cheques, direct — 300k+15k+177.75=315,177.75; villa DEWA=4k; moveIn=75k+19k+332.75=94,332.75"
+      ]
+    },
+    {
+      "id": "O22",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "1200000.00",
+        "annualChillerFeeAed": "0.00",
+        "furnished": "true",
+        "ejariChannel": "trustee_center",
+        "chequeCount": "1",
+        "propertyType": "villa",
+        "brokerageMode": "standard_5pct_vat"
+      },
+      "expected": {
+        "ejariFeeAed": 22000,
+        "housingFeeAnnualAed": 6000000,
+        "housingFeeMonthlyAed": 500000,
+        "securityDepositAed": 12000000,
+        "dewaDepositAed": 400000,
+        "refundableDepositsAed": 12400000,
+        "brokerageTotalAed": 6300000,
+        "upfrontNonRefundableAed": 6337500,
+        "firstChequeAed": 120000000,
+        "totalMoveInCashAed": 138737500,
+        "effectiveAnnualCostAed": 126022000
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "Emirates Hills luxury villa AED 1,200,000 furnished, 1 cheque, Trustee — 1.2M+60k+220=1,260,220; dep=124k; brok+ejari+dewa=63,375; moveIn=1,387,375"
+      ]
+    },
+    {
+      "id": "O23",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "75333.33",
+        "annualChillerFeeAed": "0.00",
+        "furnished": "false",
+        "ejariChannel": "online_rest",
+        "chequeCount": "4",
+        "propertyType": "apartment",
+        "brokerageMode": "standard_5pct_vat"
+      },
+      "expected": {
+        "housingFeeAnnualAed": 376667,
+        "housingFeeMonthlyAed": 31389,
+        "securityDepositAed": 376667,
+        "brokerageBaseAed": 376667,
+        "brokerageVatAed": 18833,
+        "brokerageTotalAed": 395500,
+        "firstChequeAed": 1883333,
+        "remainingRentAed": 5650000,
+        "effectiveAnnualCostAed": 7927775
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "HALF_UP rounding test: AED 75,333.33 unfurnished, 4 cheques — 7533333*5/100=376666.65->376667; VAT=376667*5/100=18833.35->18833; mo=376667/12=31388.91->31389"
+      ]
+    },
+    {
+      "id": "O24",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "100.10",
+        "annualChillerFeeAed": "0.00",
+        "furnished": "false",
+        "ejariChannel": "online_rest",
+        "chequeCount": "4",
+        "propertyType": "apartment",
+        "brokerageMode": "direct_0pct"
+      },
+      "expected": {
+        "housingFeeAnnualAed": 501,
+        "housingFeeMonthlyAed": 42,
+        "securityDepositAed": 501,
+        "effectiveAnnualCostAed": 28286
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "HALF_UP exact 0.5 fil test: AED 100.10 unfurnished (5% = 500.5 fils -> 501 fils) — 10010*5/100=500.5 -> HALF_UP 501 fils; 501/12=41.75->42; 10010+17775+501=28286"
+      ]
+    },
+    {
+      "id": "O25",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "1.00",
+        "annualChillerFeeAed": "0.00",
+        "furnished": "false",
+        "ejariChannel": "online_rest",
+        "chequeCount": "4",
+        "propertyType": "apartment",
+        "brokerageMode": "direct_0pct"
+      },
+      "expected": {
+        "ejariFeeAed": 17775,
+        "housingFeeAnnualAed": 5,
+        "housingFeeMonthlyAed": 0,
+        "securityDepositAed": 5,
+        "firstChequeAed": 25,
+        "remainingRentAed": 75,
+        "effectiveAnnualCostAed": 17880
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "Minimal rent AED 1.00 unfurnished, online Ejari, direct — 100 fils: 5%=5 fils, 5/12=0.41->0, effAnnual=100+17775+5=17880 fils (178.80)"
+      ]
+    },
+    {
+      "id": "O26",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "1.00",
+        "annualChillerFeeAed": "0.00",
+        "furnished": "true",
+        "ejariChannel": "trustee_center",
+        "chequeCount": "4",
+        "propertyType": "apartment",
+        "brokerageMode": "direct_0pct"
+      },
+      "expected": {
+        "ejariFeeAed": 22000,
+        "housingFeeAnnualAed": 5,
+        "securityDepositAed": 10,
+        "effectiveAnnualCostAed": 22105
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "Minimal rent AED 1.00 furnished (10% = 10 fils), Trustee Ejari — 100 fils: 10% dep=10 fils, 5% housing=5 fils, trustee=22000, effAnnual=22105"
+      ]
+    },
+    {
+      "id": "O27",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "5000000.00",
+        "annualChillerFeeAed": "0.00",
+        "furnished": "false",
+        "ejariChannel": "online_rest",
+        "chequeCount": "2",
+        "propertyType": "villa",
+        "brokerageMode": "direct_0pct"
+      },
+      "expected": {
+        "housingFeeAnnualAed": 25000000,
+        "housingFeeMonthlyAed": 2083333,
+        "securityDepositAed": 25000000,
+        "dewaDepositAed": 400000,
+        "firstChequeAed": 250000000,
+        "effectiveAnnualCostAed": 525017775
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "High rent AED 5,000,000 unfurnished villa, 2 cheques, direct — 5M*5%=250k (20,833.33/mo), effAnnual=5,250,177.75"
+      ]
+    },
+    {
+      "id": "O28",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "50000000.00",
+        "annualChillerFeeAed": "0.00",
+        "furnished": "false",
+        "ejariChannel": "online_rest",
+        "chequeCount": "4",
+        "propertyType": "apartment",
+        "brokerageMode": "direct_0pct"
+      },
+      "expected": {
+        "housingFeeAnnualAed": 250000000,
+        "securityDepositAed": 250000000,
+        "effectiveAnnualCostAed": 5250017775
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "Max rent AED 50,000,000 unfurnished, online Ejari, direct — 50M*5%=2.5M, effAnnual=52,500,177.75 (5,250,017,775 fils)"
+      ]
+    },
+    {
+      "id": "O29",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "100000.00",
+        "annualChillerFeeAed": "1000000.00",
+        "furnished": "false",
+        "ejariChannel": "online_rest",
+        "chequeCount": "4",
+        "propertyType": "apartment",
+        "brokerageMode": "standard_5pct_vat"
+      },
+      "expected": {
+        "chillerDepositAed": 200000,
+        "effectiveAnnualCostAed": 110517775,
+        "hasChillerFee": true
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "Max chiller AED 1,000,000 with AED 100k rent — 100k+5k+177.75+1M=1,105,177.75"
+      ]
+    },
+    {
+      "id": "O30",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "95000.00",
+        "annualChillerFeeAed": "5400.00",
+        "furnished": "false",
+        "ejariChannel": "trustee_center",
+        "chequeCount": "4",
+        "propertyType": "apartment",
+        "brokerageMode": "standard_5pct_vat"
+      },
+      "expected": {
+        "ejariFeeAed": 22000,
+        "housingFeeAnnualAed": 475000,
+        "housingFeeMonthlyAed": 39583,
+        "securityDepositAed": 475000,
+        "chillerDepositAed": 200000,
+        "brokerageBaseAed": 475000,
+        "brokerageVatAed": 23750,
+        "brokerageTotalAed": 498750,
+        "effectiveAnnualCostAed": 10537000
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "Business Bay 1BR AED 95k unfurnished + AED 5,400 chiller, Trustee Ejari, 4 cheques — 95k+4.75k+220+5.4k=105,370.00; brok=4,987.50"
+      ]
+    },
+    {
+      "id": "O31",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "66000.00",
+        "annualChillerFeeAed": "0.00",
+        "furnished": "false",
+        "ejariChannel": "trustee_center",
+        "chequeCount": "6",
+        "propertyType": "apartment",
+        "brokerageMode": "standard_5pct_vat"
+      },
+      "expected": {
+        "ejariFeeAed": 22000,
+        "housingFeeAnnualAed": 330000,
+        "housingFeeMonthlyAed": 27500,
+        "securityDepositAed": 330000,
+        "firstChequeAed": 1100000,
+        "remainingRentAed": 5500000,
+        "brokerageTotalAed": 346500,
+        "effectiveAnnualCostAed": 6952000
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "Deira 2BR AED 66k unfurnished, chiller-free, 6 cheques, Trustee Ejari — 66k+3.3k+220=69,520.00; 6 chq=11k; brok=3,465"
+      ]
+    },
+    {
+      "id": "O32",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "180000.00",
+        "annualChillerFeeAed": "9600.00",
+        "furnished": "true",
+        "ejariChannel": "online_rest",
+        "chequeCount": "2",
+        "propertyType": "apartment",
+        "brokerageMode": "standard_5pct_vat"
+      },
+      "expected": {
+        "housingFeeAnnualAed": 900000,
+        "housingFeeMonthlyAed": 75000,
+        "securityDepositAed": 1800000,
+        "chillerDepositAed": 200000,
+        "refundableDepositsAed": 2200000,
+        "firstChequeAed": 9000000,
+        "brokerageTotalAed": 945000,
+        "effectiveAnnualCostAed": 19877775,
+        "totalMoveInCashAed": 12178275
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "DIFC 2BR AED 180k furnished + AED 9,600 chiller, 2 cheques — 180k+9k+177.75+9.6k=198,777.75; moveIn=90k+22k+9,782.75=121,782.75"
+      ]
+    },
+    {
+      "id": "O33",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "210000.00",
+        "annualChillerFeeAed": "0.00",
+        "furnished": "false",
+        "ejariChannel": "online_rest",
+        "chequeCount": "4",
+        "propertyType": "villa",
+        "brokerageMode": "standard_5pct_vat"
+      },
+      "expected": {
+        "housingFeeAnnualAed": 1050000,
+        "housingFeeMonthlyAed": 87500,
+        "securityDepositAed": 1050000,
+        "dewaDepositAed": 400000,
+        "refundableDepositsAed": 1450000,
+        "firstChequeAed": 5250000,
+        "brokerageBaseAed": 1050000,
+        "brokerageVatAed": 52500,
+        "brokerageTotalAed": 1102500,
+        "upfrontNonRefundableAed": 1135775,
+        "totalMoveInCashAed": 7835775,
+        "effectiveAnnualCostAed": 22067775
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "Al Barsha villa AED 210k unfurnished, 4 cheques, online Ejari — 210k+10.5k+177.75=220,677.75; moveIn=52.5k+14.5k+11,357.75=78,357.75"
+      ]
+    },
+    {
+      "id": "O34",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "ae-ejari-chiller-2026",
+      "input": {
+        "annualRentAed": "270000.00",
+        "annualChillerFeeAed": "10800.00",
+        "furnished": "true",
+        "ejariChannel": "trustee_center",
+        "chequeCount": "4",
+        "propertyType": "villa",
+        "brokerageMode": "direct_0pct"
+      },
+      "expected": {
+        "ejariFeeAed": 22000,
+        "housingFeeAnnualAed": 1350000,
+        "housingFeeMonthlyAed": 112500,
+        "securityDepositAed": 2700000,
+        "dewaDepositAed": 400000,
+        "chillerDepositAed": 200000,
+        "refundableDepositsAed": 3300000,
+        "brokerageTotalAed": 0,
+        "upfrontNonRefundableAed": 37500,
+        "firstChequeAed": 6750000,
+        "totalMoveInCashAed": 10087500,
+        "effectiveAnnualCostAed": 29452000,
+        "year1TotalSunkCostAed": 29467500
+      },
+      "sourceRefs": [
+        "https://dubailand.gov.ae/en/eservices/ejari-registration/"
+      ],
+      "derivation": [
+        "Dubai Hills 3BR AED 270k furnished + AED 10,800 chiller, villa, 4 cheques, Trustee, direct — 270k+13.5k+220+10.8k=294,520.00; dep=27k+4k+2k=33k; moveIn=67.5k+33k+375=100,875.00"
+      ]
+    }
+  ]
+}
